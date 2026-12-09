@@ -97,8 +97,7 @@
   .nav-links a{text-decoration:none;color:var(--ink-2)}
   .nav-links a:hover{color:var(--ink)}
   @media(min-width:760px){ .nav-links{display:flex} }
-  .bag-btn{position:relative;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:.95rem}
-  .bag-count{background:var(--amber);color:#fff;border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:.8rem;padding:0 6px}
+  .nav-buy{padding:10px 20px;font-size:.95rem;white-space:nowrap}
 
   /* Hero */
   .hero{padding:28px 0 8px}
@@ -130,6 +129,9 @@
   .hero-badge{position:absolute;left:16px;bottom:16px;background:rgba(18,26,20,.88);color:#f5f0e1;border-radius:14px;padding:12px 16px;backdrop-filter:blur(6px)}
   .hero-badge .price{font-family:"DM Serif Display",serif;font-size:1.5rem;line-height:1}
   .hero-badge .note{font-size:.82rem;opacity:.85;margin-top:2px}
+  .scent-notice{margin-top:28px;background:var(--amber-bg);border:1.5px solid var(--gold);border-radius:16px;padding:14px 18px;font-weight:700;color:var(--ink);text-align:center}
+  .scent-notice span{color:var(--amber-2)}
+  @media (prefers-color-scheme: dark){ .scent-notice span{color:var(--amber)} }
 
   /* Sections */
   section{padding:52px 0 8px}
@@ -158,9 +160,6 @@
   select,input[type="text"],input[type="email"],textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem}
   select:focus,input:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
   .qty-row{display:flex;gap:12px;align-items:stretch;margin-top:18px;flex-wrap:wrap}
-  .qty-ctrl{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
-  .qty-ctrl button{width:46px;border:none;background:transparent;font-size:1.25rem;font-weight:800;cursor:pointer;color:var(--ink)}
-  .qty-ctrl span{min-width:34px;text-align:center;font-weight:800}
   .qty-row .btn{flex:1;min-width:180px}
   .micro{font-size:.86rem;color:var(--ink-3);margin-top:12px}
 
@@ -182,9 +181,7 @@
   .card-price{font-weight:900;font-size:1.15rem}
   .card-price small{display:block;font-weight:600;color:var(--ink-3);font-size:.78rem}
   .card-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .card-actions .add-btn,.card-actions .bag-add-btn{flex:1;min-width:130px}
-  .bag-add-btn{background:var(--surface);color:var(--ink);border:1.5px solid var(--pine);border-radius:999px;padding:11px 14px;font-weight:800;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:.95rem}
-  .bag-add-btn:hover{background:var(--surface-2)}
+  .card-actions .add-btn{flex:1;min-width:130px}
   .add-btn{background:var(--pine);color:#f7f3e8;border:none;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px}
   @media (prefers-color-scheme: dark){ .add-btn{background:#e6efe1;color:#17231b} }
   .add-btn:hover{opacity:.92}
@@ -282,37 +279,6 @@
   .legal{border-top:1px solid var(--line);padding:16px 0 22px;font-size:.78rem;color:var(--ink-3);line-height:1.6}
   .legal p+p{margin-top:4px}
 
-  /* Cart drawer */
-  .overlay{position:fixed;inset:0;background:rgba(10,16,12,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
-  .overlay.open{opacity:1;pointer-events:auto}
-  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:var(--bg);z-index:70;display:none;flex-direction:column;box-shadow:var(--shadow-lg)}
-  .drawer.open{display:flex}
-  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
-  .drawer-head h3{font-size:1.4rem}
-  .close-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.2rem;cursor:pointer;color:var(--ink)}
-  .drawer-body{flex:1;overflow-y:auto;padding:18px 20px}
-  .empty{text-align:center;color:var(--ink-2);padding:36px 10px}
-  .empty .big{font-size:2.2rem;margin-bottom:8px}
-  .cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .cart-item img{width:64px;height:64px;border-radius:12px;object-fit:contain;background:#f7f1dd;flex:none}
-  .cart-item-main{flex:1;min-width:0}
-  .cart-item-name{font-weight:800}
-  .cart-item-sub{font-size:.84rem;color:var(--ink-3)}
-  .cart-item-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}
-  .mini-qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
-  .mini-qty button{width:38px;height:38px;border:none;background:transparent;font-weight:900;font-size:1.05rem;cursor:pointer;color:var(--ink)}
-  .mini-qty span{min-width:26px;text-align:center;font-weight:800}
-  .remove-btn{border:none;background:none;color:var(--red);font-weight:700;cursor:pointer;padding:8px;min-height:38px}
-  .drawer-foot{border-top:1px solid var(--line);padding:18px 20px;background:var(--surface)}
-  .totals{display:grid;gap:6px;font-size:.96rem;margin-bottom:14px}
-  .totals div{display:flex;justify-content:space-between}
-  .totals .grand{font-weight:900;font-size:1.15rem;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
-  .totals .muted{color:var(--ink-3);font-size:.86rem}
-  .drawer-foot .btn{width:100%}
-  .drawer-foot .btn:disabled{opacity:.55;cursor:not-allowed}
-  .checkout-error{background:#fbe9e5;color:#7c2415;border:1px solid #e5a191;border-radius:12px;padding:12px 14px;font-size:.93rem;font-weight:600;margin-bottom:12px;line-height:1.45}
-  @media (prefers-color-scheme: dark){ .checkout-error{background:#3a1d16;color:#f3c4b8;border-color:#6e3527} }
-  .line-total{font-weight:900;white-space:nowrap;padding-top:2px}
   .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#17231b;color:#f5f0e1;padding:13px 20px;border-radius:999px;font-weight:700;z-index:90;transition:transform .25s ease;box-shadow:var(--shadow-lg);max-width:calc(100vw - 32px);text-align:center}
   .toast.show{transform:translate(-50%,0)}
   @media (prefers-reduced-motion: reduce){ *{transition:none !important;scroll-behavior:auto !important} }
@@ -337,7 +303,7 @@
       <a href="#story">Our story</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <button class="bag-btn" id="bagBtn" type="button" aria-haspopup="dialog" aria-controls="cartDrawer">Bag (0)</button>
+    <a class="btn btn-primary nav-buy" href="#shop">Shop candles</a>
   </div>
 </header>
 
@@ -357,7 +323,7 @@
         </div>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#shop">Shop the collection</a>
-          <a class="btn btn-ghost" href="#builder">Build your candle ↓</a>
+          <a class="btn btn-ghost" href="#builder">Buy a single candle ↓</a>
         </div>
         <div class="hero-deal">
           <div class="deal-big">Buy 4, get the 5th for <span>just $1 more</span></div>
@@ -372,6 +338,7 @@
         </div>
       </div>
     </div>
+    <p class="scent-notice">Heads up: you'll pick your scent(s) on the <span>PayPal checkout page</span> — just tap Buy Now, Duo, or Set to get there.</p>
   </div>
 
   <!-- BUILDER -->
@@ -382,8 +349,8 @@
           <img src="images/builder.webp" alt="Cozy North North Pine candle label — COZY NORTH, North Pine, 9oz Soy Candle - Hand Poured in the USA" id="builderImg" />
         </div>
         <div class="builder-body">
-          <div class="kicker">The First Drop · Start here</div>
-          <h3>The 9oz Soy Candle</h3>
+          <div class="kicker">Buy a single candle · The First Drop</div>
+          <h3>One 9oz Soy Candle, Any Scent</h3>
           <div class="builder-price">
             <span class="now">$15.99</span>
             <span class="builder-total-line">First Drop launch price · + $8 flat shipping · $23.99 total</span>
@@ -398,16 +365,16 @@
             <div class="spec"><dt>Shipping</dt><dd>$8 flat per order · US only</dd></div>
           </dl>
 
-          <label class="field-label" for="scentSelect">Choose your scent</label>
+          <label class="field-label" for="scentSelect">Preview your scent</label>
           <select id="scentSelect"></select>
+          <p class="micro"><strong>Preview only</strong> — this just shows you the label. You'll choose your scent at PayPal checkout.</p>
           <p class="micro" id="scentNotes"></p>
 
           <div class="qty-row">
-            <button class="btn btn-ghost" id="builderAddBtn" type="button">Add to bag</button>
             <button class="btn btn-amber" id="builderBuyBtn" type="button" style="flex:1">Buy Now — $23.99 total</button>
           </div>
-          <p class="micro">Secure checkout through PayPal — confirm your scent on the PayPal page, then pay by card or with a PayPal account. You'll enter your email, name, and shipping address there. Made to order — please allow a few business days for pouring and curing before your candle ships. Tracking is emailed when it leaves.</p>
-          <p class="micro">Bag checkout is paused while we switch payment processors — please use Buy Now for a single candle, or the Cabin Duo / Whole North Set below.</p>
+          <p class="micro">Tap Buy Now and pick your scent on the secure PayPal page, then pay by card, PayPal, Venmo, or Apple Pay — no PayPal account needed. You'll enter your email, name, and shipping address there. Shipping is a flat $8 per order. Made to order — please allow a few business days for pouring and curing before your candle ships. Tracking is emailed when it leaves.</p>
+          <p class="micro">Want more than one? The <a href="#bundles" style="color:var(--amber-2);font-weight:700">Cabin Duo</a> is any 2 candles for $28.99 ($36.99 total with shipping), and the <a href="#bundles" style="color:var(--amber-2);font-weight:700">Whole North Set</a> is all 5 scents for $64.99 ($72.99 total).</p>
         </div>
       </div>
     </div>
@@ -419,6 +386,7 @@
       <div class="section-head">
         <div class="kicker">The First Drop</div>
         <h2>Five Christmas candle scents from up north</h2>
+        <p><strong>Heads up:</strong> you'll pick your scent on the PayPal checkout page — tap Buy Now on any candle to get there.</p>
         <p>First Drop launch prices on every candle. Every candle is the same 9oz soy candle in a clear jar with a black lid — just pick your scent. Each name below is the Cozy North scent, with the scent it's poured in listed underneath. Every one also makes a ready Christmas gift — send it straight to them at checkout. Not sure where to start? North Pine (Fresh Balsam) is the most true-to-the-woods, and Vanilla Birch (Vanilla Bean) is the warmest.</p>
       </div>
       <div class="grid" id="productGrid"></div>
@@ -453,7 +421,7 @@
           </div>
         </div>
       </div>
-      <p class="fallback-note">Bag checkout is paused while we switch payment processors. Singles, the Cabin Duo, and the Whole North Set all check out securely through PayPal.</p>
+      <p class="fallback-note">Three ways to buy: a single candle for $15.99, the Cabin Duo (any 2) for $28.99, or the Whole North Set of 5 for $64.99 — each plus flat $8 shipping. Every Buy Now button checks out securely through PayPal; pick your scent(s) there and pay by card, PayPal, Venmo, or Apple Pay. No PayPal account needed.</p>
     </div>
   </section>
 
@@ -484,7 +452,7 @@
         <h2>From your order to your porch</h2>
       </div>
       <div class="steps">
-        <div class="step"><div class="step-num">1</div><h3>Pick your scent &amp; check out</h3><p>Tap Buy Now on any candle and pay securely through PayPal — confirm your scent on the PayPal page. For a Duo, you'll pick Scent 1 and Scent 2 there. You'll enter your email, name, and shipping address, and pay by card or with a PayPal account.</p></div>
+        <div class="step"><div class="step-num">1</div><h3>Pick your scent &amp; check out</h3><p>Tap Buy Now on a single candle, the Cabin Duo, or the Whole North Set and you'll go to a secure PayPal page. Pick your scent there — for a Duo, Scent 1 and Scent 2. Enter your email, name, and shipping address, and pay by card, PayPal, Venmo, or Apple Pay. No PayPal account needed.</p></div>
         <div class="step"><div class="step-num">2</div><h3>Your candle is made to order</h3><p>Your candle is made for Cozy North, finished with our label, and packed for you. Please allow a few business days before it ships.</p></div>
         <div class="step"><div class="step-num">3</div><h3>It ships straight to you</h3><p>Flat $8 shipping per order in the US — no matter if it's 1, 2, or 5 candles. Tracking is emailed as soon as your order is on its way.</p></div>
       </div>
@@ -539,7 +507,7 @@
       </details>
       <details>
         <summary>How does checkout and payment work?</summary>
-        <p>Tap Buy Now on any candle or bundle and you'll go to a secure PayPal checkout page. Confirm your scent there — for a Duo, pick Scent 1 and Scent 2. Then enter your email, name, and shipping address, and pay by card or with a PayPal account. You'll get a PayPal receipt by email, and we'll put your candles into production once payment is complete. Bag checkout is paused while we switch payment processors, so please use the Buy Now buttons for now.</p>
+        <p>Tap Buy Now on a single candle ($15.99), the Cabin Duo — any 2 candles ($28.99) — or the Whole North Set of 5 ($64.99), and you'll go to a secure PayPal checkout page. Pick your scent there — for a Duo, pick Scent 1 and Scent 2; the Set includes all five scents. Then enter your email, name, and shipping address, and pay by card, PayPal, Venmo, or Apple Pay — no PayPal account needed. Shipping is a flat $8 per order. You'll get a PayPal receipt by email, and we'll put your candles into production once payment is complete.</p>
       </details>
       <details>
         <summary>How much is shipping?</summary>
@@ -654,7 +622,7 @@
     <div>
       <h4>Shop</h4>
       <a href="#shop">All candles</a>
-      <a href="#builder">Build your candle</a>
+      <a href="#builder">Buy a single candle</a>
       <a href="#bundles">Bundles</a>
     </div>
     <div>
@@ -671,26 +639,6 @@
     <p>© 2026 Phynex Schochenmaier. All rights reserved. Candle burn times are approximate. Never leave a burning candle unattended.</p>
   </div>
 </footer>
-
-<div class="overlay" id="cartOverlay"></div>
-<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Your bag">
-  <div class="drawer-head">
-    <h3>Your bag</h3>
-    <button class="close-btn" id="cartClose" type="button" aria-label="Close bag">×</button>
-  </div>
-  <div class="drawer-body" id="cartBody"></div>
-  <div class="drawer-foot" id="cartFoot">
-    <div class="checkout-error" id="checkoutError">Bag checkout is paused while we switch payment processors — please use the Buy Now button for a single candle, or the Cabin Duo / Whole North Set.</div>
-    <div class="totals">
-      <div><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
-      <div><span>Shipping</span><span>$8.00</span></div>
-      <div class="muted"><span>Flat $8 shipping per order</span><span></span></div>
-      <div class="grand"><span>Total</span><span id="cartTotal">$0.00</span></div>
-    </div>
-    <button class="btn btn-amber" id="checkoutBtn" type="button" disabled>Bag checkout paused</button>
-    <p class="micro" style="text-align:center">Singles are $15.99 each, any scent. Bag checkout is paused — Buy Now buttons check out securely through PayPal.</p>
-  </div>
-</aside>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -712,7 +660,7 @@ function toast(msg){
   setTimeout(function(){ t.classList.remove("show"); }, 2400);
 }
 
-// Product grid — each card has Add to bag plus Buy Now to the PayPal single-candle link.
+// Product grid — each card's Buy Now goes to the PayPal single-candle link, where the customer picks their scent.
 (function(){
   var grid = document.getElementById("productGrid");
   grid.innerHTML = PRODUCTS.map(function(p){
@@ -720,102 +668,26 @@ function toast(msg){
       + '<div class="card-body"><div class="card-top"><h3>' + p.name + '</h3><span class="tag">' + p.tag + '</span></div>'
       + '<p class="notes"><b>' + p.notes + '</b></p><p class="notes">' + (p.desc || '') + '</p>'
       + '<div class="card-foot"><div class="card-price">' + money(p.price) + '<small>9oz soy · + $8 flat shipping · $23.99 total</small></div>'
-      + '<div class="card-actions"><button class="bag-add-btn" type="button" data-add="' + p.id + '">Add to bag</button>'
-      + '<button class="add-btn" type="button" data-buynow="' + p.id + '">Buy Now — $23.99 total</button></div></div></div></article>';
+      + '<div class="card-actions"><button class="add-btn" type="button" data-buynow="' + p.id + '">Buy Now — $23.99 total</button></div></div></div></article>';
   }).join("");
 })();
 
-// ---- Bag / cart (saved in this browser so it survives going to checkout and back; totals are always count × $15.99 + $8 flat shipping) ----
-var bag = {}; // product id -> qty
-function saveBag(){ try { localStorage.setItem("cozyNorthBag", JSON.stringify(bag)); } catch(e){} }
-try {
-  var savedBag = JSON.parse(localStorage.getItem("cozyNorthBag") || "{}") || {};
-  Object.keys(savedBag).forEach(function(k){
-    if(productById(k) && savedBag[k] > 0) bag[k] = Math.min(10, Math.floor(savedBag[k]));
-  });
-} catch(e){ bag = {}; }
 function productById(id){ return PRODUCTS.filter(function(x){ return x.id === id; })[0]; }
-function bagCount(){ var n = 0; for(var id in bag){ n += bag[id]; } return n; }
-function bagSubtotal(){ return bagCount() * SINGLE_PRICE; }
-function bagTotal(){ var n = bagCount(); return n > 0 ? bagSubtotal() + FLAT_SHIPPING : 0; }
-
-function renderBag(){
-  var count = bagCount();
-  document.getElementById("bagBtn").textContent = "Bag (" + count + ")";
-  var body = document.getElementById("cartBody");
-  var ids = Object.keys(bag).filter(function(id){ return bag[id] > 0; });
-  if(ids.length === 0){
-    body.innerHTML = '<div class="empty"><div class="big" aria-hidden="true">🕯️</div><p><b>Your bag is empty.</b></p><p style="margin-top:6px">Add any single candle — mix scents however you like — and check out all at once in one payment.</p></div>';
-  } else {
-    body.innerHTML = ids.map(function(id){
-      var p = productById(id); var qty = bag[id];
-      return '<div class="cart-item"><img src="' + p.img + '" alt="" />'
-        + '<div class="cart-item-main"><div class="cart-item-name">' + p.name + '</div>'
-        + '<div class="cart-item-sub">' + p.notes + ' · ' + money(SINGLE_PRICE) + ' each</div>'
-        + '<div class="cart-item-row"><span class="mini-qty"><button type="button" data-dec="' + id + '" aria-label="Remove one ' + p.name + '">−</button><span>' + qty + '</span><button type="button" data-inc="' + id + '" aria-label="Add one more ' + p.name + '">+</button></span>'
-        + '<button class="remove-btn" type="button" data-remove="' + id + '">Remove</button></div></div>'
-        + '<div class="line-total">' + money(SINGLE_PRICE * qty) + '</div></div>';
-    }).join("");
-  }
-  document.getElementById("cartSubtotal").textContent = money(bagSubtotal());
-  document.getElementById("cartTotal").textContent = money(bagTotal());
-  document.getElementById("checkoutBtn").disabled = true; // bag checkout paused during processor switch
-  saveBag();
-}
-function addToBag(id){
-  bag[id] = (bag[id] || 0) + 1;
-  renderBag();
-  var p = productById(id);
-  toast(p.name + " added to your bag — Bag (" + bagCount() + ")");
-}
 // Buy Now — goes to the PayPal single-candle Payment Link, where the
-// customer confirms their scent in the picker before paying.
+// customer picks their scent in the picker before paying.
 function buyNow(id, btn){
   var p = productById(id);
   if(!p) return;
   if(btn){ btn.disabled = true; btn.textContent = "Taking you to checkout\u2026"; }
   window.location.href = PAYPAL_SINGLE_LINK;
 }
-function openBag(){
-  document.getElementById("cartDrawer").classList.add("open");
-  document.getElementById("cartOverlay").classList.add("open");
-  }
-function closeBag(){
-  document.getElementById("cartDrawer").classList.remove("open");
-  document.getElementById("cartOverlay").classList.remove("open");
-}
-document.getElementById("bagBtn").addEventListener("click", openBag);
-document.getElementById("cartClose").addEventListener("click", closeBag);
-document.getElementById("cartOverlay").addEventListener("click", closeBag);
-document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeBag(); });
 document.addEventListener("click", function(e){
   var buy = e.target.closest ? e.target.closest("[data-buynow]") : null;
   if(buy){ buyNow(buy.getAttribute("data-buynow"), buy); return; }
-  var add = e.target.closest ? e.target.closest("[data-add]") : null;
-  if(add){ addToBag(add.getAttribute("data-add")); return; }
-  var inc = e.target.closest ? e.target.closest("[data-inc]") : null;
-  if(inc){ var i = inc.getAttribute("data-inc"); bag[i] = (bag[i] || 0) + 1; renderBag(); return; }
-  var dec = e.target.closest ? e.target.closest("[data-dec]") : null;
-  if(dec){ var d = dec.getAttribute("data-dec"); bag[d] = (bag[d] || 0) - 1; if(bag[d] <= 0) delete bag[d]; renderBag(); return; }
-  var rem = e.target.closest ? e.target.closest("[data-remove]") : null;
-  if(rem){ delete bag[rem.getAttribute("data-remove")]; renderBag(); return; }
-});
-document.getElementById("builderAddBtn").addEventListener("click", function(){
-  addToBag(document.getElementById("scentSelect").value);
 });
 document.getElementById("builderBuyBtn").addEventListener("click", function(){
   buyNow(document.getElementById("scentSelect").value, this);
 });
-document.getElementById("checkoutBtn").addEventListener("click", function(){
-  toast("Bag checkout is paused — please use a Buy Now button.");
-});
-// If a customer returns with ?checkout=success, clear the bag so a
-// finished order doesn't sit there.
-if(/[?&]checkout=success/.test(location.search)){
-  bag = {};
-  try { localStorage.removeItem("cozyNorthBag"); } catch(e){}
-}
-renderBag();
 
 // Builder — scent selector previews the label/notes; Buy Now goes to the PayPal single link where scent is confirmed.
 (function(){
