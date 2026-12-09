@@ -29,44 +29,19 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f6f1e7;
-    --bg-2:#efe7d6;
-    --surface:#fffdf8;
-    --surface-2:#f1e9d8;
-    --ink:#1e2b22;
-    --ink-2:#4a5a4f;
-    --ink-3:#718075;
-    --line:#ddd2bc;
-    --pine:#1e3a2a;
-    --pine-2:#2a523c;
-    --amber:#b96f1e;
-    --amber-2:#935712;
-    --amber-bg:#fdf0d8;
-    --gold:#c99a2e;
-    --red:#b13a2a;
-    --radius:18px;
-    --radius-sm:12px;
-    --shadow:0 10px 30px rgba(30,43,34,.12);
-    --shadow-lg:0 24px 50px rgba(30,43,34,.18);
+    --bg:#f6f1e7; --bg-2:#efe7d6; --surface:#fffdf8; --surface-2:#f1e9d8;
+    --ink:#1e2b22; --ink-2:#4a5a4f; --ink-3:#718075; --line:#ddd2bc;
+    --pine:#1e3a2a; --pine-2:#2a523c; --amber:#b96f1e; --amber-2:#935712;
+    --amber-bg:#fdf0d8; --gold:#c99a2e; --radius-sm:12px;
+    --shadow:0 10px 30px rgba(30,43,34,.12); --shadow-lg:0 24px 50px rgba(30,43,34,.18);
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#111713;
-      --bg-2:#161e18;
-      --surface:#1c2620;
-      --surface-2:#232f27;
-      --ink:#eef2e9;
-      --ink-2:#b9c6b4;
-      --ink-3:#8a9a8c;
-      --line:#314237;
-      --pine:#a8c8b2;
-      --pine-2:#c2ddc9;
-      --amber:#e8a04a;
-      --amber-2:#f0b26a;
-      --amber-bg:#2f2413;
-      --gold:#e3b959;
-      --shadow:0 10px 30px rgba(0,0,0,.35);
-      --shadow-lg:0 24px 50px rgba(0,0,0,.45);
+      --bg:#111713; --bg-2:#161e18; --surface:#1c2620; --surface-2:#232f27;
+      --ink:#eef2e9; --ink-2:#b9c6b4; --ink-3:#8a9a8c; --line:#314237;
+      --pine:#a8c8b2; --pine-2:#c2ddc9; --amber:#e8a04a; --amber-2:#f0b26a;
+      --amber-bg:#2f2413; --gold:#e3b959;
+      --shadow:0 10px 30px rgba(0,0,0,.35); --shadow-lg:0 24px 50px rgba(0,0,0,.45);
     }
   }
   *{box-sizing:border-box}
@@ -74,7 +49,7 @@
   body{margin:0;font-family:"DM Sans",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
   a{color:inherit}
-  button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+  button,summary,input:not([type="checkbox"]){min-height:44px}
   .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
   h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
   h1{font-size:clamp(2.6rem,6vw,4.4rem);letter-spacing:-.01em}
@@ -82,7 +57,6 @@
   h3{font-size:1.35rem}
   p{margin:0}
 
-  /* Header */
   .topbar{background:var(--pine);color:#f3efe4;text-align:center;font-size:.86rem;font-weight:600;letter-spacing:.02em;padding:9px 16px}
   @media (prefers-color-scheme: dark){ .topbar{background:#0d1510;color:#d8e6d2} }
   .topbar strong{color:#f2c979}
@@ -99,15 +73,19 @@
   @media(min-width:760px){ .nav-links{display:flex} }
   .nav-buy{padding:10px 20px;font-size:.95rem;white-space:nowrap}
 
+  .btn{border:none;border-radius:999px;padding:13px 24px;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s ease, background .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--pine);color:#f7f3e8}
+  @media (prefers-color-scheme: dark){ .btn-primary{background:#e6efe1;color:#17231b} }
+  .btn-primary:hover{background:var(--pine-2)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+
   /* Hero */
   .hero{padding:28px 0 8px}
   .hero-grid{display:grid;gap:28px;align-items:center}
   @media(min-width:880px){ .hero-grid{grid-template-columns:1.05fr .95fr;gap:44px} }
   .hero-copy p.lede{font-size:1.13rem;color:var(--ink-2);margin-top:16px;max-width:34rem}
   .hero-copy h1 em{font-style:italic;color:var(--amber)}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:.86rem;font-weight:700;color:var(--ink-2)}
-  .pill b{color:var(--ink)}
   .hero-deal{margin-top:22px;background:var(--amber-bg);border:1.5px solid var(--gold);border-radius:16px;padding:16px 18px;max-width:34rem}
   .hero-deal .deal-big{font-weight:900;font-size:1.12rem;line-height:1.3;color:var(--ink)}
   .hero-deal .deal-big span{color:var(--amber-2)}
@@ -116,14 +94,6 @@
   .hero-deal a{color:var(--amber-2);font-weight:800}
   @media (prefers-color-scheme: dark){ .hero-deal a{color:var(--amber)} }
   .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-  .btn{border:none;border-radius:999px;padding:13px 24px;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s ease, background .15s ease}
-  .btn:active{transform:scale(.98)}
-  .btn-primary{background:var(--pine);color:#f7f3e8}
-  @media (prefers-color-scheme: dark){ .btn-primary{background:#e6efe1;color:#17231b} }
-  .btn-primary:hover{background:var(--pine-2)}
-  .btn-amber{background:var(--amber);color:#fff}
-  .btn-amber:hover{background:var(--amber-2)}
-  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
   .hero-img{border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);position:relative}
   .hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3.4}
   .hero-badge{position:absolute;left:16px;bottom:16px;background:rgba(18,26,20,.88);color:#f5f0e1;border-radius:14px;padding:12px 16px;backdrop-filter:blur(6px)}
@@ -133,35 +103,16 @@
   .scent-notice span{color:var(--amber-2)}
   @media (prefers-color-scheme: dark){ .scent-notice span{color:var(--amber)} }
 
-  /* Sections */
-  section{padding:52px 0 8px}
+  /* Specs / shipping bar — stated once */
+  .specs-bar{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:12px}
+  @media(min-width:760px){ .specs-bar{grid-template-columns:repeat(4,1fr)} }
+  .specs-bar div{font-size:.92rem;color:var(--ink-2)}
+  .specs-bar b{display:block;color:var(--ink);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+
+  section{padding:48px 0 8px}
   .section-head{max-width:38rem;margin-bottom:22px}
   .section-head p{color:var(--ink-2);margin-top:10px;font-size:1.02rem}
   .kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:900;color:var(--amber);margin-bottom:10px}
-
-  /* Featured builder */
-  .builder{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:grid}
-  @media(min-width:880px){ .builder{grid-template-columns:1fr 1fr} }
-  .builder-img{background:#f7f1dd;display:grid;place-items:center}
-  .builder-img img{width:100%;height:100%;object-fit:contain;min-height:300px}
-  .builder-body{padding:26px}
-  @media(min-width:880px){ .builder-body{padding:34px} }
-  .builder-body h3{font-size:1.7rem}
-  .builder-price{display:flex;align-items:baseline;gap:10px;margin-top:10px}
-  .builder-price .now{font-size:1.9rem;font-weight:900}
-  .builder-price .was{color:var(--ink-3);text-decoration:line-through;font-weight:600}
-  .builder-price .save{background:var(--amber-bg);color:var(--amber-2);font-weight:800;font-size:.8rem;padding:4px 10px;border-radius:999px}
-  @media (prefers-color-scheme: dark){ .builder-price .save{color:var(--amber)} }
-  .specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
-  .spec{background:var(--surface-2);border-radius:var(--radius-sm);padding:12px 14px}
-  .spec dt{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--ink-3)}
-  .spec dd{margin:3px 0 0;font-weight:700}
-  label.field-label{display:block;font-weight:800;font-size:.9rem;margin:16px 0 8px}
-  select,input[type="text"],input[type="email"],textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem}
-  select:focus,input:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
-  .qty-row{display:flex;gap:12px;align-items:stretch;margin-top:18px;flex-wrap:wrap}
-  .qty-row .btn{flex:1;min-width:180px}
-  .micro{font-size:.86rem;color:var(--ink-3);margin-top:12px}
 
   /* Product grid */
   .grid{display:grid;gap:18px}
@@ -176,21 +127,11 @@
   .tag{font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:var(--amber-bg);color:var(--amber-2);padding:5px 9px;border-radius:999px;white-space:nowrap}
   @media (prefers-color-scheme: dark){ .tag{color:var(--amber)} }
   .notes{color:var(--ink-2);font-size:.94rem}
-  .notes b{color:var(--ink)}
   .card-foot{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;align-items:stretch;gap:12px}
   .card-price{font-weight:900;font-size:1.15rem}
-  .card-price small{display:block;font-weight:600;color:var(--ink-3);font-size:.78rem}
-  .card-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .card-actions .add-btn{flex:1;min-width:130px}
   .add-btn{background:var(--pine);color:#f7f3e8;border:none;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px}
   @media (prefers-color-scheme: dark){ .add-btn{background:#e6efe1;color:#17231b} }
   .add-btn:hover{opacity:.92}
-  .price-ship{font-size:.82rem;color:var(--ink-3);font-weight:600;margin-top:2px}
-  .bundle-price small{display:block;font-size:.86rem;font-weight:600;opacity:.85;margin-top:4px}
-  .fallback-note{font-size:.88rem;color:var(--ink-3);text-align:center;margin-top:16px}
-  .fallback-note a{color:var(--amber-2);font-weight:700}
-  @media (prefers-color-scheme: dark){ .fallback-note a{color:var(--amber)} }
-  .builder-total-line{font-size:.92rem;color:var(--ink-2);font-weight:700}
 
   /* Bundles */
   .bundles{display:grid;gap:16px}
@@ -204,6 +145,7 @@
   .bundle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;flex-wrap:wrap}
   .bundle-price{font-size:1.6rem;font-weight:900}
   .bundle-price s{font-size:1rem;font-weight:600;opacity:.6;margin-right:8px}
+  .bundle-price small{display:block;font-size:.86rem;font-weight:600;opacity:.85;margin-top:4px}
   .bundle .btn-light{background:#f7f3e8;color:#1e3a2a}
   .bundle-light .btn{background:var(--amber);color:#fff}
   .bundle-deal{display:inline-block;background:var(--amber);color:#fff;font-weight:900;font-size:.92rem;line-height:1.3;padding:8px 13px;border-radius:999px;margin-bottom:12px}
@@ -211,17 +153,12 @@
   .bundle-math b{color:var(--amber-2)}
   @media (prefers-color-scheme: dark){ .bundle-math b{color:var(--amber)} }
 
-  /* Story / details */
+  /* Story + steps */
   .story{display:grid;gap:24px;align-items:center}
   @media(min-width:880px){ .story{grid-template-columns:.95fr 1.05fr;gap:40px} }
   .story img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
   .story p{color:var(--ink-2);margin-top:12px}
-  .checks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
-  .checks li{display:flex;gap:10px;font-weight:600}
-  .checks li::before{content:"✓";width:26px;height:26px;flex:none;border-radius:50%;background:var(--amber-bg);color:var(--amber-2);display:grid;place-items:center;font-weight:900;font-size:.85rem}
-  @media (prefers-color-scheme: dark){ .checks li::before{color:var(--amber)} }
-
-  .steps{display:grid;gap:14px}
+  .steps{display:grid;gap:14px;margin-top:36px}
   @media(min-width:760px){ .steps{grid-template-columns:repeat(3,1fr)} }
   .step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
   .step-num{width:36px;height:36px;border-radius:50%;background:var(--pine);color:#f7f3e8;display:grid;place-items:center;font-weight:900;margin-bottom:12px}
@@ -229,21 +166,16 @@
   .step h3{font-size:1.15rem;font-family:"DM Sans",sans-serif;font-weight:800}
   .step p{color:var(--ink-2);font-size:.94rem;margin-top:6px}
 
-  /* FAQ */
+  /* FAQ accordions */
   details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
   summary{cursor:pointer;font-weight:800;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
   summary::-webkit-details-marker{display:none}
   summary::after{content:"+";font-size:1.4rem;color:var(--amber);font-weight:400}
   details[open ] summary::after{content:"−"}
   details p{color:var(--ink-2);padding:0 0 16px}
-
-  /* Policies */
-  .policies{display:grid;gap:16px}
-  @media(min-width:760px){ .policies{grid-template-columns:1fr 1fr} }
-  .policy{background:var(--surface-2);border-radius:18px;padding:22px}
-  .policy h3{font-size:1.2rem;margin-bottom:8px}
-  .policy p,.policy li{color:var(--ink-2);font-size:.95rem}
-  .policy ul{margin:8px 0 0;padding-left:18px}
+  details ul{color:var(--ink-2);margin:0;padding:0 0 16px 18px}
+  details a{color:var(--amber-2);font-weight:700}
+  @media (prefers-color-scheme: dark){ details a{color:var(--amber)} }
 
   /* Newsletter */
   .newsletter{background:var(--pine);color:#f2eee1;border-radius:24px;padding:30px 26px;display:grid;gap:20px;align-items:center}
@@ -252,23 +184,12 @@
   .newsletter h2{font-size:clamp(1.7rem,3vw,2.2rem)}
   .newsletter p{opacity:.9;margin-top:10px;max-width:28rem}
   .newsletter-form{display:flex;gap:10px;flex-wrap:wrap}
-  .newsletter-form input{flex:1;min-width:220px;background:#fffdf8;color:#1e2b22;border-color:transparent}
+  .newsletter-form input{flex:1;min-width:220px;background:#fffdf8;color:#1e2b22;border:1.5px solid transparent;border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem}
+  .newsletter-form input:focus{outline:2px solid var(--amber);outline-offset:1px}
   .newsletter-form .btn{background:var(--amber);color:#fff;white-space:nowrap}
   .newsletter-form .btn:hover{background:var(--amber-2)}
   .newsletter-note{font-size:.88rem;opacity:.85;margin-top:12px}
 
-  /* Privacy policy */
-  .privacy-doc{max-width:760px}
-  .privacy-doc h3{font-family:"DM Sans",sans-serif;font-weight:800;font-size:1.12rem;margin:26px 0 8px}
-  .privacy-doc h3:first-of-type{margin-top:8px}
-  .privacy-doc p,.privacy-doc li{color:var(--ink-2)}
-  .privacy-doc p+p{margin-top:10px}
-  .privacy-doc ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
-  .privacy-doc a{color:var(--amber-2);font-weight:700}
-  @media (prefers-color-scheme: dark){ .privacy-doc a{color:var(--amber)} }
-  .privacy-updated{font-size:.9rem;color:var(--ink-3);margin-top:10px}
-
-  /* Footer */
   footer{margin-top:64px;border-top:1px solid var(--line);background:var(--bg-2)}
   .footer-inner{padding:34px 0 28px;display:grid;gap:22px}
   @media(min-width:760px){ .footer-inner{grid-template-columns:1.4fr 1fr 1fr} }
@@ -286,7 +207,7 @@
 </head>
 <body>
 
-<div class="topbar"><strong>Buy 4, get the 5th for just $1 more</strong> — the Set of 5 is $64.99 &nbsp;·&nbsp; <strong>First Drop launch prices</strong> &nbsp;·&nbsp; Flat $8 shipping per order &nbsp;·&nbsp; 9oz soy, made to order</div>
+<div class="topbar"><strong>Order by Dec 15 at noon Eastern for Christmas</strong> &nbsp;·&nbsp; First Drop launch prices &nbsp;·&nbsp; Flat $8 shipping per order</div>
 
 <header class="site">
   <div class="wrap nav">
@@ -313,21 +234,15 @@
     <div class="hero-grid">
       <div class="hero-copy">
         <h1>Candles made for slow <em>northern</em> nights.</h1>
-        <p class="lede">The First Drop is five made-to-order soy candles pulled straight from Minnesota's north woods — fresh balsam in the pine woods, vanilla and birch, a warm cabin, cinnamon spruce, and a breeze off the lake.</p>
-        <div class="hero-meta">
-          <span class="pill"><b>9oz</b>&nbsp; soy candle</span>
-          <span class="pill"><b>40–50 hr</b>&nbsp; burn time</span>
-          <span class="pill"><b>Clear jar</b>&nbsp; · black lid</span>
-          <span class="pill"><b>Made to order</b></span>
-          <span class="pill"><b>First Drop</b>&nbsp; launch prices</span>
-        </div>
+        <p class="lede">The First Drop is five made-to-order soy candles pulled straight from Minnesota's north woods.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#shop">Shop the collection</a>
-          <a class="btn btn-ghost" href="#builder">Buy a single candle ↓</a>
+          <a class="btn btn-primary" href="#shop">Shop the First Drop</a>
+          <a class="btn btn-ghost" href="#bundles">See bundles</a>
         </div>
         <div class="hero-deal">
           <div class="deal-big">Buy 4, get the 5th for <span>just $1 more</span></div>
           <p>4 singles cost $63.96. The Whole North Set of 5 is $64.99 — so that 5th candle is only $1.03 more. <a href="#bundles">Get all 5 →</a></p>
+          <p><strong>Order by December 15 at noon Eastern</strong> for Christmas delivery.</p>
         </div>
       </div>
       <div class="hero-img">
@@ -339,46 +254,15 @@
       </div>
     </div>
     <p class="scent-notice">Heads up: you'll pick your scent(s) on the <span>PayPal checkout page</span> — just tap Buy Now, Duo, or Set to get there.</p>
-  </div>
 
-  <!-- BUILDER -->
-  <section id="builder" style="padding-top:36px">
-    <div class="wrap">
-      <div class="builder">
-        <div class="builder-img">
-          <img src="images/builder.webp" alt="Cozy North North Pine candle label — COZY NORTH, North Pine, 9oz Soy Candle - Hand Poured in the USA" id="builderImg" />
-        </div>
-        <div class="builder-body">
-          <div class="kicker">Buy a single candle · The First Drop</div>
-          <h3>One 9oz Soy Candle, Any Scent</h3>
-          <div class="builder-price">
-            <span class="now">$15.99</span>
-            <span class="builder-total-line">First Drop launch price · + $8 flat shipping · $23.99 total</span>
-          </div>
-          <p style="color:var(--ink-2);margin-top:10px">One candle, your scent. What you see is the label your candle arrives with — COZY NORTH, your scent name, and “9oz Soy Candle - Hand Poured in the USA.” Made to order and shipped straight to your door — no warehouse shelf time, no stale scent.</p>
-          <dl class="specs">
-            <div class="spec"><dt>Size</dt><dd>9oz clear jar</dd></div>
-            <div class="spec"><dt>Wax</dt><dd>100% soy wax</dd></div>
-            <div class="spec"><dt>Burn time</dt><dd>40–50 hours</dd></div>
-            <div class="spec"><dt>Lid</dt><dd>Black lid</dd></div>
-            <div class="spec"><dt>Label</dt><dd>3″ × 2″ white label</dd></div>
-            <div class="spec"><dt>Shipping</dt><dd>$8 flat per order · US only</dd></div>
-          </dl>
-
-          <label class="field-label" for="scentSelect">Preview your scent</label>
-          <select id="scentSelect"></select>
-          <p class="micro"><strong>Preview only</strong> — this just shows you the label. You'll choose your scent at PayPal checkout.</p>
-          <p class="micro" id="scentNotes"></p>
-
-          <div class="qty-row">
-            <button class="btn btn-amber" id="builderBuyBtn" type="button" style="flex:1">Buy Now — $23.99 total</button>
-          </div>
-          <p class="micro">Tap Buy Now and pick your scent on the secure PayPal page, then pay by card, PayPal, Venmo, or Apple Pay — no PayPal account needed. You'll enter your email, name, and shipping address there. Shipping is a flat $8 per order. Made to order — please allow a few business days for pouring and curing before your candle ships. Tracking is emailed when it leaves.</p>
-          <p class="micro">Want more than one? The <a href="#bundles" style="color:var(--amber-2);font-weight:700">Cabin Duo</a> is any 2 candles for $28.99 ($36.99 total with shipping), and the <a href="#bundles" style="color:var(--amber-2);font-weight:700">Whole North Set</a> is all 5 scents for $64.99 ($72.99 total).</p>
-        </div>
-      </div>
+    <!-- SPECS / SHIPPING — stated once -->
+    <div class="specs-bar">
+      <div><b>The candle</b>9oz, 100% soy, 40–50 hour burn, clear jar with black lid</div>
+      <div><b>Price</b>$15.99 + $8 flat shipping per order = $23.99 total</div>
+      <div><b>Made to order</b>Poured for your order in 1–2 business days (2–3 in the holiday rush), then ships</div>
+      <div><b>Checkout</b>Card, PayPal, Venmo, or Apple Pay — no PayPal account needed</div>
     </div>
-  </section>
+  </div>
 
   <!-- SHOP -->
   <section id="shop">
@@ -386,8 +270,7 @@
       <div class="section-head">
         <div class="kicker">The First Drop</div>
         <h2>Five Christmas candle scents from up north</h2>
-        <p><strong>Heads up:</strong> you'll pick your scent on the PayPal checkout page — tap Buy Now on any candle to get there.</p>
-        <p>First Drop launch prices on every candle. Every candle is the same 9oz soy candle in a clear jar with a black lid — just pick your scent. Each name below is the Cozy North scent, with the scent it's poured in listed underneath. Every one also makes a ready Christmas gift — send it straight to them at checkout. Not sure where to start? North Pine (Fresh Balsam) is the most true-to-the-woods, and Vanilla Birch (Vanilla Bean) is the warmest.</p>
+        <p>Not sure where to start? North Pine is the most true-to-the-woods, and Vanilla Birch is the warmest.</p>
       </div>
       <div class="grid" id="productGrid"></div>
     </div>
@@ -399,12 +282,11 @@
       <div class="section-head">
         <div class="kicker">Save a little</div>
         <h2>Bundles for the whole house — and for Christmas gifting</h2>
-        <p>One for the living room, one for the bedroom — or keep one and gift one for Christmas. Bundles ship together in one box, with flat $8 shipping per order. And if you're already thinking about 4 candles, get all 5 instead: the Set of 5 is only $1 more than 4 singles.</p>
       </div>
       <div class="bundles">
         <div class="bundle bundle-dark">
           <h3>The Cabin Duo</h3>
-          <p>Any 2 candles. The classic pairing: North Pine + Cozy Cabin. Choose your two scents on the secure PayPal checkout — Scent 1 and Scent 2.</p>
+          <p>Any 2 candles — keep one, gift one. Choose Scent 1 and Scent 2 on the PayPal checkout.</p>
           <div class="bundle-row">
             <span class="bundle-price"><s>$31.98</s>$28.99<small>+ $8 flat shipping · $36.99 total</small></span>
             <a class="btn btn-light" href="https://www.paypal.com/ncp/payment/ME7RTZ2HEFVVN">Buy Now — $36.99 total</a>
@@ -413,7 +295,7 @@
         <div class="bundle bundle-light">
           <span class="bundle-deal">Buy 4, get the 5th for just $1 more</span>
           <h3>The Whole North — Set of 5</h3>
-          <p>The full First Drop — one of each scent: North Pine, Vanilla Birch, Cozy Cabin, Cinnamon Spruce, and Lake House. The whole set under the tree, or split it up into five Christmas gifts.</p>
+          <p>One of each scent: North Pine, Vanilla Birch, Cozy Cabin, Cinnamon Spruce, and Lake House.</p>
           <p class="bundle-math">4 singles = $63.96 · All 5 = $64.99 — <b>only $1.03 more for the 5th candle.</b></p>
           <div class="bundle-row">
             <span class="bundle-price"><s>$79.95</s>$64.99<small>+ $8 flat shipping · $72.99 total</small></span>
@@ -421,67 +303,25 @@
           </div>
         </div>
       </div>
-      <p class="fallback-note">Three ways to buy: a single candle for $15.99, the Cabin Duo (any 2) for $28.99, or the Whole North Set of 5 for $64.99 — each plus flat $8 shipping. Every Buy Now button checks out securely through PayPal; pick your scent(s) there and pay by card, PayPal, Venmo, or Apple Pay. No PayPal account needed.</p>
     </div>
   </section>
 
-  <!-- STORY -->
+  <!-- STORY + HOW IT WORKS -->
   <section id="story">
-    <div class="wrap story">
-      <img src="images/story.webp" alt="Cozy North soy candles on weathered wood with evergreen sprigs and cinnamon sticks" />
-      <div>
-        <div class="kicker">Our story</div>
-        <h2>A Brainerd brand, inspired by the woods outside the door</h2>
-        <p>Cozy North started in Brainerd, Minnesota with a simple idea: a Minnesota candle should smell like the place you actually want to be. Up here that means balsam after a snowfall, a warm stove in the cabin, vanilla and birch on a quiet night in, and a breeze coming off the lake.</p>
-        <p>Our First Drop keeps it small and simple on purpose: five scents, one good size, and every Minnesota candle made to order for Cozy North by our US production partner and shipped direct to you — so what shows up at your door was made for your order, not pulled off a dusty shelf. The label on your jar is the one pictured on each candle above.</p>
-        <ul class="checks">
-          <li>100% soy wax for a cleaner, slower burn — 40–50 hours</li>
-          <li>Cotton wick — no lead, no zinc</li>
-          <li>9oz clear jar, black lid, 3″ × 2″ white Cozy North label</li>
-          <li>Made to order and shipped direct to you</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section>
     <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">How ordering works</div>
-        <h2>From your order to your porch</h2>
+      <div class="story">
+        <img src="images/story.webp" alt="Cozy North soy candles on weathered wood with evergreen sprigs and cinnamon sticks" />
+        <div>
+          <div class="kicker">Our story</div>
+          <h2>A Brainerd brand, inspired by the woods outside the door</h2>
+          <p>Cozy North started in Brainerd, Minnesota with a simple idea: a candle should smell like the place you actually want to be — balsam after a snowfall, a warm stove in the cabin, vanilla and birch on a quiet night in, a breeze coming off the lake.</p>
+          <p>The First Drop keeps it small on purpose: five scents, one good size, every candle made to order for Cozy North by our US production partner and shipped direct to you.</p>
+        </div>
       </div>
       <div class="steps">
-        <div class="step"><div class="step-num">1</div><h3>Pick your scent &amp; check out</h3><p>Tap Buy Now on a single candle, the Cabin Duo, or the Whole North Set and you'll go to a secure PayPal page. Pick your scent there — for a Duo, Scent 1 and Scent 2. Enter your email, name, and shipping address, and pay by card, PayPal, Venmo, or Apple Pay. No PayPal account needed.</p></div>
-        <div class="step"><div class="step-num">2</div><h3>Your candle is made to order</h3><p>Your candle is made for Cozy North, finished with our label, and packed for you. Please allow a few business days before it ships.</p></div>
-        <div class="step"><div class="step-num">3</div><h3>It ships straight to you</h3><p>Flat $8 shipping per order in the US — no matter if it's 1, 2, or 5 candles. Tracking is emailed as soon as your order is on its way.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CANDLE CARE + POLICIES -->
-  <section>
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">Good to know</div>
-        <h2>Candle care, shipping &amp; returns</h2>
-      </div>
-      <div class="policies">
-        <div class="policy">
-          <h3>🕯️ Candle care</h3>
-          <ul>
-            <li>First burn: let the wax melt all the way to the edges (about 2–3 hours) so it doesn't tunnel.</li>
-            <li>Trim the wick to about ¼ inch before each burn.</li>
-            <li>Burn for no more than 4 hours at a time, on a heat-safe surface, away from kids, pets, and drafts.</li>
-            <li>Stop burning when about ½ inch of wax remains.</li>
-          </ul>
-        </div>
-        <div class="policy">
-          <h3>📦 Shipping &amp; returns</h3>
-          <p><b>Shipping:</b> Flat $8 per order, US addresses only — no matter if it's 1, 2, or 5 candles. Made-to-order candles need a few business days for pouring and curing before they ship; you'll get tracking by email.</p>
-          <p style="margin-top:8px"><b>Returns:</b> If your candle arrives damaged, or you receive the wrong scent, email us within 14 days of delivery with a photo and we'll replace it or refund you. Because each candle is made to order, we can't take returns on burned candles or change-of-mind orders — but if something's wrong, we'll make it right.</p>
-          <p style="margin-top:8px"><b>Questions:</b> <a href="mailto:mulleinmedia@gmail.com" style="color:var(--amber-2);font-weight:700">mulleinmedia@gmail.com</a></p>
-        </div>
+        <div class="step"><div class="step-num">1</div><h3>Tap Buy Now &amp; pick your scent</h3><p>You'll land on a secure PayPal page — pick your scent(s) there, enter your shipping address, and pay however you like.</p></div>
+        <div class="step"><div class="step-num">2</div><h3>Your candle is made to order</h3><p>Poured, labeled, and packed for your order — never pulled off a dusty shelf.</p></div>
+        <div class="step"><div class="step-num">3</div><h3>It ships straight to you</h3><p>Tracking is emailed the moment your order is on its way.</p></div>
       </div>
     </div>
   </section>
@@ -495,39 +335,44 @@
       </div>
       <details>
         <summary>What scents are in the First Drop?</summary>
-        <p>Five scents, and only these five: North Pine, poured in Fresh Balsam · Vanilla Birch, poured in Vanilla Bean · Cozy Cabin, poured in Comfort Spice · Cinnamon Spruce, poured in Cinnamon &amp; Vanilla · and Lake House, poured in Sea Breeze. Every one is a 9oz soy candle in a clear jar with a black lid and our white Cozy North label.</p>
-      </details>
-      <details>
-        <summary>How big is the candle and how long does it burn?</summary>
-        <p>It's a 9oz soy candle in a clear jar with a black lid, with an approximate burn time of 40–50 hours when you follow the care tips above — especially letting the first burn melt to the edges and trimming the wick.</p>
-      </details>
-      <details>
-        <summary>Why does my order take a few days to ship?</summary>
-        <p>Every Cozy North candle is made to order instead of sitting in a warehouse. That pouring and curing time is what keeps the scent fresh and strong when it reaches you. You'll get a tracking email the moment it ships.</p>
-      </details>
-      <details>
-        <summary>How does checkout and payment work?</summary>
-        <p>Tap Buy Now on a single candle ($15.99), the Cabin Duo — any 2 candles ($28.99) — or the Whole North Set of 5 ($64.99), and you'll go to a secure PayPal checkout page. Pick your scent there — for a Duo, pick Scent 1 and Scent 2; the Set includes all five scents. Then enter your email, name, and shipping address, and pay by card, PayPal, Venmo, or Apple Pay — no PayPal account needed. Shipping is a flat $8 per order. You'll get a PayPal receipt by email, and we'll put your candles into production once payment is complete.</p>
-      </details>
-      <details>
-        <summary>How much is shipping?</summary>
-        <p>Flat $8 per order to US addresses — no matter if it's 1, 2, or 5 candles — shown right next to each price. Single: $15.99 + $8 shipping = $23.99 total. Cabin Duo: $28.99 + $8 shipping = $36.99 total. Whole North Set of 5: $64.99 + $8 shipping = $72.99 total. Bundles ship together in one box.</p>
+        <p>Five scents, and only these five: North Pine (Fresh Balsam) · Vanilla Birch (Vanilla Bean) · Cozy Cabin (Comfort Spice) · Cinnamon Spruce (Cinnamon &amp; Vanilla) · Lake House (Sea Breeze).</p>
       </details>
       <details>
         <summary>Which scent should I start with?</summary>
-        <p>If you like the woods, start with North Pine (Fresh Balsam). If you like warm and sweet, start with Vanilla Birch (Vanilla Bean). Cozy Cabin (Comfort Spice) is the warm, spiced one — a good fit for living rooms and cabins. Want to try them all? The Whole North set has one of each of the five.</p>
+        <p>Like the woods? North Pine. Warm and sweet? Vanilla Birch. Cozy Cabin is the warm, spiced one for living rooms and cabins. Want them all? The Whole North Set has one of each.</p>
       </details>
       <details>
-        <summary>Can I send a candle as a gift?</summary>
-        <p>Yes — at PayPal checkout, enter the recipient's name and address as the shipping address, and email us at <a href="mailto:mulleinmedia@gmail.com" style="color:var(--amber-2);font-weight:700">mulleinmedia@gmail.com</a> with any message you'd like included, and we'll ship it straight to them.</p>
+        <summary>How does checkout and payment work?</summary>
+        <p>Tap Buy Now on a single candle ($15.99), the Cabin Duo ($28.99), or the Whole North Set of 5 ($64.99) and you'll go to a secure PayPal checkout page. Pick your scent there — for a Duo, Scent 1 and Scent 2; the Set includes all five. Enter your email, name, and shipping address, and pay by card, PayPal, Venmo, or Apple Pay — no PayPal account needed. You'll get a PayPal receipt by email.</p>
       </details>
       <details>
-        <summary>Are these good Christmas gifts?</summary>
-        <p>Yes — that's what they're built for this season, and they make easy Christmas gifts. Every candle is a 9oz soy candle in a clear jar with a black lid and our white Cozy North label, made to order and hand poured in the USA. A single candle ($23.99 total with shipping) works as a stocking stuffer or a gift for a teacher, coworker, or friend. The Cabin Duo ($36.99 total) is a ready gift for a couple or a host. The Whole North Set of 5 ($72.99 total) is the full set under the tree — or split it into five separate Christmas gifts.</p>
+        <summary>How much is shipping?</summary>
+        <p>Flat $8 per order to US addresses, whether it's 1, 2, or 5 candles. Totals: single $23.99, Duo $36.99, Set of 5 $72.99. Bundles ship together in one box.</p>
+      </details>
+      <details>
+        <summary>Why does my order take a few days to ship?</summary>
+        <p>Every candle is made to order instead of sitting in a warehouse — that pouring and curing time keeps the scent fresh and strong. Allow 1–2 business days (2–3 in the peak Christmas season), then 2–5 days shipping. You'll get a tracking email the moment it ships.</p>
       </details>
       <details>
         <summary>Will my candle arrive before Christmas?</summary>
-        <p>Order by December 15 at noon Eastern and your candle is expected to arrive before Christmas — that's the supplier's cutoff, not a guarantee, so earlier is safer. Every candle is made to order (1–2 business days, 2–3 in the peak Christmas season), then ships in 2–5 days. You'll get a tracking email the moment it leaves.</p>
+        <p>Order by December 15 at noon Eastern and your candle is expected before Christmas — that's our production partner's cutoff, not a guarantee, so earlier is safer.</p>
+      </details>
+      <details>
+        <summary>Can I send a candle as a gift?</summary>
+        <p>Yes — at PayPal checkout, enter the recipient's name and address as the shipping address, and email us at <a href="mailto:mulleinmedia@gmail.com">mulleinmedia@gmail.com</a> with any message you'd like included.</p>
+      </details>
+      <details>
+        <summary>Candle care</summary>
+        <ul>
+          <li>First burn: let the wax melt all the way to the edges (about 2–3 hours) so it doesn't tunnel.</li>
+          <li>Trim the wick to about ¼ inch before each burn.</li>
+          <li>Burn no more than 4 hours at a time, on a heat-safe surface, away from kids, pets, and drafts.</li>
+          <li>Stop burning when about ½ inch of wax remains. Never leave a burning candle unattended.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Shipping &amp; returns</summary>
+        <p>If your candle arrives damaged, or you receive the wrong scent, email us within 14 days of delivery with a photo and we'll replace it or refund you. Because each candle is made to order, we can't take returns on burned candles or change-of-mind orders — but if something's wrong, we'll make it right. Questions: <a href="mailto:mulleinmedia@gmail.com">mulleinmedia@gmail.com</a></p>
       </details>
     </div>
   </section>
@@ -538,7 +383,7 @@
       <div class="newsletter">
         <div>
           <h2>Join the list for deals, new drops, and restocks</h2>
-          <p>One email address is all we need. We'll only write when there's a deal, a new scent, or a restock worth knowing about.</p>
+          <p>We'll only write when there's something worth knowing about.</p>
         </div>
         <div>
           <form class="newsletter-form" id="newsletterForm">
@@ -546,65 +391,9 @@
             <input type="email" id="newsletterEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
             <button class="btn" type="submit">Join the list</button>
           </form>
-          <p class="newsletter-note">Signing up is your choice — buying a candle does not add you to this list. You can unsubscribe anytime. Tapping “Join the list” opens your email app with your signup ready to send to us, so we can add you to the list we keep ourselves.</p>
+          <p class="newsletter-note">Signing up is your choice — buying a candle does not add you to this list. Unsubscribe anytime. Tapping “Join the list” opens your email app with your signup ready to send.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- PRIVACY POLICY -->
-  <section id="privacy">
-    <div class="wrap privacy-doc">
-      <div class="section-head" style="margin-bottom:6px">
-        <div class="kicker">Plain and simple</div>
-        <h2>Privacy Policy</h2>
-        <p class="privacy-updated">Last updated: December 9, 2026</p>
-      </div>
-
-      <h3>Who we are</h3>
-      <p>Cozy North is a brand of Phynex Schochenmaier, sole proprietor, in Brainerd, Minnesota.</p>
-      <p>If you have a question about this policy or about your information, email us at <a href="mailto:mulleinmedia@gmail.com">mulleinmedia@gmail.com</a>.</p>
-
-      <h3>What we collect when you order</h3>
-      <p>When you check out, we collect:</p>
-      <ul>
-        <li>Your name</li>
-        <li>Your email address</li>
-        <li>Your shipping address</li>
-        <li>Your phone number, only if you choose to give it — phone is optional</li>
-        <li>Which candle or candles you ordered</li>
-      </ul>
-      <p>That is it. We do not collect anything else about you at checkout.</p>
-
-      <h3>Why we collect it</h3>
-      <p>We use this information only to:</p>
-      <ul>
-        <li>Take your order</li>
-        <li>Ship your candle to you</li>
-        <li>Send your receipt and shipping updates</li>
-        <li>Help you if there is a problem with your order</li>
-      </ul>
-      <p>We keep your order information on file so we can help with customer questions about past orders. We do not use it for anything else.</p>
-
-      <h3>Where it is kept</h3>
-      <p>Your order information is kept in PayPal, our payment processor, and in our order emails.</p>
-      <p>PayPal handles your payment details securely. We never see your card number, and we never store it.</p>
-      <p>If you sign up for our newsletter, your email address is kept on a list we manage ourselves.</p>
-
-      <h3>We do not sell your information</h3>
-      <p>We do not sell your information. We do not share it with anyone except as needed to complete your order:</p>
-      <ul>
-        <li>PayPal, to take your payment</li>
-        <li>Our US production and shipping partner, to make and ship your candle</li>
-      </ul>
-
-      <h3>The newsletter</h3>
-      <p>You are only added to our newsletter list if you choose to sign up. Buying a candle does not automatically add you.</p>
-      <p>You can unsubscribe anytime. You can also email <a href="mailto:mulleinmedia@gmail.com">mulleinmedia@gmail.com</a> at any time and ask us to delete your information, and we will do it.</p>
-
-      <h3>Questions</h3>
-      <p>Email <a href="mailto:mulleinmedia@gmail.com">mulleinmedia@gmail.com</a> and we will answer in plain words.</p>
-      <p style="margin-top:18px"><a href="#top">← Back to the store</a></p>
     </div>
   </section>
 </main>
@@ -622,13 +411,12 @@
     <div>
       <h4>Shop</h4>
       <a href="#shop">All candles</a>
-      <a href="#builder">Buy a single candle</a>
       <a href="#bundles">Bundles</a>
     </div>
     <div>
       <h4>Help</h4>
       <a href="#faq">FAQ</a>
-      <a href="#privacy">Privacy Policy</a>
+      <a href="privacy.html">Privacy Policy</a>
       <a href="#newsletter">Join the list</a>
       <a href="#story">Our story</a>
       <a href="mailto:mulleinmedia@gmail.com">Contact us</a>
@@ -644,14 +432,12 @@
 
 <script>
 var PRODUCTS = [
-  { id:"north-pine", key:"northpine", name:"North Pine", tag:"Start here", notes:"Fresh Balsam", desc:"Fresh balsam — like walking the trail after the first snowfall: clean, green, and crisp.", price:15.99, img:"images/label-north-pine.webp", alt:"Cozy North North Pine label — pine tree and pine branch illustration, 9oz Soy Candle - Hand Poured in the USA" },
-  { id:"vanilla-birch", key:"vanillabirch", name:"Vanilla Birch", tag:"Warm & cozy", notes:"Vanilla Bean", desc:"Vanilla bean — warm and a little sweet, like a cabin kitchen on a quiet night in.", price:15.99, img:"images/label-vanilla-birch.webp", alt:"Cozy North Vanilla Birch label — birch logs and leaves illustration, 9oz Soy Candle - Hand Poured in the USA" },
-  { id:"cozy-cabin", key:"cozycabin", name:"Cozy Cabin", tag:"Warm & spiced", notes:"Comfort Spice", desc:"Comfort spice — warm and cozy, like a wood stove, a wool blanket, and nowhere to be.", price:15.99, img:"images/label-cozy-cabin.webp", alt:"Cozy North Cozy Cabin label — log cabin illustration, 9oz Soy Candle - Hand Poured in the USA" },
-  { id:"cinnamon-spruce", key:"cinnamonspruce", name:"Cinnamon Spruce", tag:"Winter scent", notes:"Cinnamon & Vanilla", desc:"Cinnamon & vanilla — spruce boughs on the table and something warm in the oven.", price:15.99, img:"images/label-cinnamon-spruce.webp", alt:"Cozy North Cinnamon Spruce label — cinnamon sticks and spruce illustration, 9oz Soy Candle - Hand Poured in the USA" },
-  { id:"lake-house", key:"lakehouse", name:"Lake House", tag:"Light & fresh", notes:"Sea Breeze", desc:"Sea breeze — open windows at the lake, sun on the dock, and light air moving through.", price:15.99, img:"images/label-lake-house.webp", alt:"Cozy North Lake House label — dock and loons on the lake illustration, 9oz Soy Candle - Hand Poured in the USA" }
+  { id:"north-pine", name:"North Pine", tag:"Start here", desc:"Fresh balsam — like walking the trail after the first snowfall: clean, green, and crisp.", price:15.99, img:"images/label-north-pine.webp", alt:"Cozy North North Pine label — pine tree and pine branch illustration, 9oz Soy Candle - Hand Poured in the USA" },
+  { id:"vanilla-birch", name:"Vanilla Birch", tag:"Warm & cozy", desc:"Vanilla bean — warm and a little sweet, like a cabin kitchen on a quiet night in.", price:15.99, img:"images/label-vanilla-birch.webp", alt:"Cozy North Vanilla Birch label — birch logs and leaves illustration, 9oz Soy Candle - Hand Poured in the USA" },
+  { id:"cozy-cabin", name:"Cozy Cabin", tag:"Warm & spiced", desc:"Comfort spice — warm and cozy, like a wood stove, a wool blanket, and nowhere to be.", price:15.99, img:"images/label-cozy-cabin.webp", alt:"Cozy North Cozy Cabin label — log cabin illustration, 9oz Soy Candle - Hand Poured in the USA" },
+  { id:"cinnamon-spruce", name:"Cinnamon Spruce", tag:"Winter scent", desc:"Cinnamon & vanilla — spruce boughs on the table and something warm in the oven.", price:15.99, img:"images/label-cinnamon-spruce.webp", alt:"Cozy North Cinnamon Spruce label — cinnamon sticks and spruce illustration, 9oz Soy Candle - Hand Poured in the USA" },
+  { id:"lake-house", name:"Lake House", tag:"Light & fresh", desc:"Sea breeze — open windows at the lake, sun on the dock, and light air moving through.", price:15.99, img:"images/label-lake-house.webp", alt:"Cozy North Lake House label — dock and loons on the lake illustration, 9oz Soy Candle - Hand Poured in the USA" }
 ];
-var SINGLE_PRICE = 15.99;
-var FLAT_SHIPPING = 8;
 var PAYPAL_SINGLE_LINK = "https://www.paypal.com/ncp/payment/BH6JZJZZRHZD2";
 function money(n){ return "$" + n.toFixed(2); }
 function toast(msg){
@@ -666,42 +452,19 @@ function toast(msg){
   grid.innerHTML = PRODUCTS.map(function(p){
     return '<article class="card"><div class="card-img"><img src="' + p.img + '" alt="' + p.alt + '" loading="eager" /></div>'
       + '<div class="card-body"><div class="card-top"><h3>' + p.name + '</h3><span class="tag">' + p.tag + '</span></div>'
-      + '<p class="notes"><b>' + p.notes + '</b></p><p class="notes">' + (p.desc || '') + '</p>'
-      + '<div class="card-foot"><div class="card-price">' + money(p.price) + '<small>9oz soy · + $8 flat shipping · $23.99 total</small></div>'
-      + '<div class="card-actions"><button class="add-btn" type="button" data-buynow="' + p.id + '">Buy Now — $23.99 total</button></div></div></div></article>';
+      + '<p class="notes">' + p.desc + '</p>'
+      + '<div class="card-foot"><div class="card-price">' + money(p.price) + '</div>'
+      + '<button class="add-btn" type="button" data-buynow="' + p.id + '">Buy Now — $23.99 total</button></div></div></article>';
   }).join("");
 })();
 
-function productById(id){ return PRODUCTS.filter(function(x){ return x.id === id; })[0]; }
-// Buy Now — goes to the PayPal single-candle Payment Link, where the
-// customer picks their scent in the picker before paying.
-function buyNow(id, btn){
-  var p = productById(id);
-  if(!p) return;
-  if(btn){ btn.disabled = true; btn.textContent = "Taking you to checkout\u2026"; }
-  window.location.href = PAYPAL_SINGLE_LINK;
-}
+// Buy Now — goes to the PayPal single-candle Payment Link, where the customer picks their scent before paying.
 document.addEventListener("click", function(e){
   var buy = e.target.closest ? e.target.closest("[data-buynow]") : null;
-  if(buy){ buyNow(buy.getAttribute("data-buynow"), buy); return; }
+  if(!buy) return;
+  buy.disabled = true; buy.textContent = "Taking you to checkout\u2026";
+  window.location.href = PAYPAL_SINGLE_LINK;
 });
-document.getElementById("builderBuyBtn").addEventListener("click", function(){
-  buyNow(document.getElementById("scentSelect").value, this);
-});
-
-// Builder — scent selector previews the label/notes; Buy Now goes to the PayPal single link where scent is confirmed.
-(function(){
-  var sel = document.getElementById("scentSelect");
-  sel.innerHTML = PRODUCTS.map(function(p){ return '<option value="' + p.id + '">' + p.name + ' — ' + p.notes + '</option>'; }).join("");
-  function sync(){
-    var p = PRODUCTS.filter(function(x){ return x.id === sel.value; })[0];
-    document.getElementById("scentNotes").textContent = p.desc || "";
-    document.getElementById("builderImg").src = p.img;
-    document.getElementById("builderImg").alt = p.alt;
-  }
-  sel.addEventListener("change", sync);
-  sync();
-})();
 
 // Newsletter signup — opens a pre-written email so we can add the address to our own list.
 document.getElementById("newsletterForm").addEventListener("submit", function(e){
